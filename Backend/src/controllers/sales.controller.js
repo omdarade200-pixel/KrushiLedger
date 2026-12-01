@@ -569,9 +569,11 @@ const getMySales = async (req, res) => {
                     WHEN s.is_voided = 0
                     THEN
                         COALESCE(
-                            SUM(si.quantity_sold * si.price_per_unit),
-                            0
-                        ) - COALESCE(d.total_deductions, 0)
+    SUM(si.quantity_sold * si.price_per_unit),
+    0
+)
+- COALESCE(d.total_deductions, 0)
+- COALESCE(s.transport_cost, 0)
                     ELSE 0
                 END AS net_revenue
 
@@ -865,8 +867,9 @@ const getSaleDetails = async (req, res) => {
                 CASE
                     WHEN s.is_voided = 0
                     THEN
-                        COALESCE(items.gross_revenue, 0)
-                        - COALESCE(deductions.total_deductions, 0)
+                       COALESCE(items.gross_revenue, 0)
+- COALESCE(deductions.total_deductions, 0)
+- COALESCE(s.transport_cost, 0)
                     ELSE 0
                 END AS net_revenue
 
